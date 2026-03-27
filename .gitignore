@@ -1,0 +1,5 @@
+*.root
+output/
+figures/
+__pycache__/
+.DS_Store
