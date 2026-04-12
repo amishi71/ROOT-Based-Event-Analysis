@@ -29,7 +29,7 @@ void first_histogram()
 
     h->Fit("gaus", "Q", "", assumed_mean - 3 * assumed_sigma, assumed_mean + 3 * assumed_sigma);
 
-    TF1 *fit = h->GetFunction("gaus"); // declared ONCE here
+    TF1 *fit = h->GetFunction("gaus");
 
     std::cout << "Fit mean:  " << fit->GetParameter(1)
               << " +/- " << fit->GetParError(1) << std::endl;
@@ -37,7 +37,6 @@ void first_histogram()
               << " +/- " << fit->GetParError(2) << std::endl;
     std::cout << "Chi2/NDF:  " << fit->GetChisquare() / fit->GetNDF() << std::endl;
 
-    // Save figure BEFORE closing file (h must still be in memory)
     TCanvas *c = new TCanvas("c1", "First Histogram", 800, 600);
     h->SetStats(1);
     h->Draw();
