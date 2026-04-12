@@ -16,7 +16,7 @@ void analyze_dimuon()
     const double Z_MASS_PDG = 91.2;
     const double FIT_RANGE_LOW = 70.0;
     const double FIT_RANGE_HIGH = 110.0;
-    const int NBINS = 100;
+    const int NBINS = 50;
     const double HIST_LOW = 2.0;
     const double HIST_HIGH = 110.0;
 
@@ -90,35 +90,48 @@ void analyze_dimuon()
     std::cout << "PDG Z mass:          " << Z_MASS_PDG << " GeV" << std::endl;
 
     // ── Draw and save figure ──────────────────────────────────────────────────
-    TCanvas *c1 = new TCanvas("c1", "Dimuon Invariant Mass", 900, 650);
-    c1->SetLogy();
-
     h_cms->SetLineColor(kBlue + 1);
     h_cms->SetLineWidth(2);
-    h_cms->SetStats(1);
-    h_cms->Draw("HIST");
-
+    h_cms->SetStats(0);
     fit->SetLineColor(kRed);
     fit->SetLineWidth(2);
-    fit->Draw("SAME");
 
-    TLine *zline = new TLine(Z_MASS_PDG, 0,
-                             Z_MASS_PDG, h_cms->GetMaximum());
-    zline->SetLineColor(kGreen + 2);
-    zline->SetLineStyle(2);
-    zline->SetLineWidth(2);
-    zline->Draw();
-
+    // Define legend and reference line (used in both plots)
     TLegend *leg = new TLegend(0.55, 0.65, 0.88, 0.88);
     leg->AddEntry(h_cms, "CMS Data (MuRun2010B)", "l");
     leg->AddEntry(fit, "Gaussian fit", "l");
-    leg->AddEntry(zline,
-                  TString::Format("PDG Z mass = %.1f GeV", Z_MASS_PDG), "l");
-    leg->Draw();
 
-    TString figpath = TString(FIGURES_DIR) + "dimuon_invariant_mass.png";
-    c1->SaveAs(figpath);
-    std::cout << "Figure saved: " << figpath << std::endl;
+    // ── Plot 1: Full spectrum, log scale ─────────────────────────────────────
+    TCanvas *c1 = new TCanvas("c1", "Dimuon Invariant Mass - Full", 900, 650);
+    c1->SetLogy();
+    h_cms->GetXaxis()->SetRangeUser(2, 110);
+    h_cms->SetTitle("Dimuon Invariant Mass (CMS);M [GeV];Events / bin");
+    h_cms->Draw("E");
+    fit->Draw("SAME");
+    TLine *zline1 = new TLine(Z_MASS_PDG, 0.5, Z_MASS_PDG, h_cms->GetMaximum());
+    zline1->SetLineColor(kGreen + 2);
+    zline1->SetLineStyle(2);
+    zline1->SetLineWidth(2);
+    zline1->Draw();
+    leg->AddEntry(zline1, TString::Format("PDG Z mass = %.1f GeV", Z_MASS_PDG), "l");
+    leg->Draw();
+    c1->SaveAs(TString(FIGURES_DIR) + "dimuon_full_spectrum.png");
+
+    // ── Plot 2: Z peak region, linear scale ──────────────────────────────────
+    TCanvas *c2 = new TCanvas("c2", "Dimuon Z Peak", 900, 650);
+    h_cms->GetXaxis()->SetRangeUser(60, 120);
+    h_cms->SetTitle("Dimuon Invariant Mass: Z Peak Region (CMS);M [GeV];Events / bin");
+    h_cms->Draw("E");
+    fit->Draw("SAME");
+    TLine *zline2 = new TLine(Z_MASS_PDG, 0, Z_MASS_PDG, h_cms->GetMaximum());
+    zline2->SetLineColor(kGreen + 2);
+    zline2->SetLineStyle(2);
+    zline2->SetLineWidth(2);
+    zline2->Draw();
+    leg->Draw();
+    c2->SaveAs(TString(FIGURES_DIR) + "dimuon_z_peak.png");
+
+    std::cout << "Figures saved: dimuon_full_spectrum.png, dimuon_z_peak.png" << std::endl;
 
     // ── Save histograms ───────────────────────────────────────────────────────
     TDatime now;
