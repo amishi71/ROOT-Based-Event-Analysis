@@ -3,10 +3,6 @@
 A demonstration of **reproducible scientific analysis** using CERN ROOT,
 applied to real CMS collision data from the LHC.
 
-This project treats re-runability as a **first-class constraint** — not an afterthought.
-Every assumption is documented, every output is versioned, and the full pipeline
-can be rerun by anyone with the environment file.
-
 Uses [CERN ROOT](https://root.cern) framework for histogramming and fitting.
 
 ---
@@ -52,7 +48,7 @@ root -b -q analyze_dimuon.C
 
 ## Results
 
-![Dimuon Invariant Mass](figures/dimuon_invariant_mass.png)
+![Dimuon Invariant Mass](ffigures/dimuon_full_spectrum.png)
 
 Z boson peak fit: **85.9 ± 5.9 GeV** (PDG value: 91.2 GeV)
 Offset expected — Gaussian approximation, single CSV file (10k events).
@@ -86,8 +82,8 @@ ROOT-Based-Event-Analysis/
 - Environment pinned via `environment.yml` (ROOT 6.30.04, conda-forge)
 - Random seed fixed in `first_histogram.C` (seed = 42)
 - Output filenames are date-stamped (`dimuon_analysis_YYYYMMDD.root`)
-- All assumptions documented in `audit/assumptions.md`
-- All cuts documented in `audit/cuts_log.md`
+- Assumptions logged in `audit/assumptions.md`
+- Cuts logged in `audit/cuts_log.md`
 
 **Note:** Homebrew ROOT 6.38 has a Cling ABI bug on Apple Silicon.
 Use the conda environment provided.
@@ -99,5 +95,5 @@ Use the conda environment provided.
 CMS MuRun2010B dimuon dataset — real LHC collision data from 2010.
 Available at [opendata.cern.ch/record/700](https://opendata.cern.ch/record/700).
 
-Raw data is not stored in this repo (large files).
-See `audit/assumptions.md` for full data provenance.
+Raw data not included — too large for git.
+See `audit/assumptions.md` for data provenance.
